@@ -1,14 +1,15 @@
 import os
+import asyncio
 import logging
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
-from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
+from aiogram.types import InlineKeyboardButton, WebAppInfo
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 logging.basicConfig(level=logging.INFO)
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
-WEBAPP_URL = "https://wishlist-mauve-beta.vercel.app"
+WEBAPP_URL = "https://new-vakos.vercel.app"
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
@@ -21,7 +22,8 @@ async def start(message: types.Message):
         web_app=WebAppInfo(url=WEBAPP_URL)
     ))
     await message.answer(
-        "Привет! 👋\n\nЭто твой личный виш-лист для подарков. "
+        "Привет! 👋\n\n"
+        "Это твой личный виш-лист для подарков. "
         "Нажми кнопку ниже, чтобы добавить желания или посмотреть список.",
         reply_markup=kb.as_markup()
     )
@@ -36,5 +38,4 @@ async def main():
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
-    import asyncio
     asyncio.run(main())
